@@ -8,6 +8,32 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="authOverlay" class="auth-overlay">
+  <form id="authForm" class="auth-box">
+    <h1>Табель</h1>
+    <p>Вход администратора</p>
+
+    <input
+      id="authEmail"
+      type="email"
+      placeholder="Email"
+      autocomplete="username"
+      required
+    >
+
+    <input
+      id="authPassword"
+      type="password"
+      placeholder="Пароль"
+      autocomplete="current-password"
+      required
+    >
+
+    <button type="submit">Войти</button>
+
+    <p id="authMessage" class="auth-message"></p>
+  </form>
+</div>
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="#" aria-label="Табель — главная">
@@ -174,8 +200,8 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
 
-  <!-- Supabase: библиотека загружается перед app.js -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="app.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
