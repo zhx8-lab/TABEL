@@ -27,7 +27,10 @@
 
     <main class="main">
       <header class="topbar">
-        <div><p class="eyebrow" id="topEyebrow">ОБЗОР</p><h1 id="pageTitle">Главная</h1></div>
+        <div>
+          <p class="eyebrow" id="topEyebrow">ОБЗОР</p>
+          <h1 id="pageTitle">Главная</h1>
+        </div>
         <div class="top-actions">
           <span class="today-label" id="todayLabel"></span>
           <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему"><span id="themeIcon">☾</span></button>
@@ -42,9 +45,17 @@
           <article class="summary-card summary-card-accent"><div class="summary-label">К выплате после 4%</div><div class="summary-value" id="kPay">0 ₸</div><div class="summary-foot">Общая сумма за месяц</div></article>
         </div>
 
-        <div class="section-heading"><div><p class="eyebrow">КОМАНДА</p><h2>Сотрудники за месяц</h2></div><button class="text-button" data-goto="staffPage">Управление сотрудниками <span>→</span></button></div>
+        <div class="section-heading">
+          <div><p class="eyebrow">КОМАНДА</p><h2>Сотрудники за месяц</h2></div>
+          <button class="text-button" data-goto="staffPage">Управление сотрудниками <span>→</span></button>
+        </div>
         <article class="panel employee-overview">
-          <div class="table-scroll"><table><thead><tr><th>Сотрудник</th><th>Смены</th><th>Часы</th><th>Ставка за смену</th><th>Начислено</th><th>Удержание 4%</th><th>К выплате</th></tr></thead><tbody id="homeEmployeeRows"></tbody></table></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Сотрудник</th><th>Смены</th><th>Часы</th><th>Ставка за смену</th><th>Начислено</th><th>Удержание 4%</th><th>К выплате</th></tr></thead>
+              <tbody id="homeEmployeeRows"></tbody>
+            </table>
+          </div>
           <div class="empty-state hidden" id="homeEmpty">Пока нет сотрудников. Добавьте первого сотрудника в разделе «Сотрудники».</div>
         </article>
 
@@ -68,7 +79,10 @@
       <section class="page" id="calendarPage">
         <div class="calendar-layout">
           <article class="panel calendar-panel">
-            <div class="panel-heading calendar-heading"><div><p class="eyebrow">РАСПИСАНИЕ</p><h2>Календарь смен</h2></div><div class="month-controls"><button class="icon-button" id="calPrev">‹</button><strong id="calMonthLabel"></strong><button class="icon-button" id="calNext">›</button></div></div>
+            <div class="panel-heading calendar-heading">
+              <div><p class="eyebrow">РАСПИСАНИЕ</p><h2>Календарь смен</h2></div>
+              <div class="month-controls"><button class="icon-button" id="calPrev">‹</button><strong id="calMonthLabel"></strong><button class="icon-button" id="calNext">›</button></div>
+            </div>
             <div class="calendar-week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
             <div class="calendar-days" id="fullCalendar"></div>
             <div class="calendar-legend"><span><i></i> Есть отмеченные смены</span><span>Смена: 20:00–08:00 · 12 часов</span></div>
@@ -84,7 +98,10 @@
 
       <section class="page" id="staffPage">
         <article class="panel">
-          <div class="section-heading compact"><div><p class="eyebrow">КОМАНДА</p><h2>Список сотрудников</h2></div><input class="search-input" id="searchStaff" placeholder="Поиск по имени"></div>
+          <div class="section-heading compact">
+            <div><p class="eyebrow">КОМАНДА</p><h2>Список сотрудников</h2></div>
+            <input class="search-input" id="searchStaff" placeholder="Поиск по имени">
+          </div>
           <div class="add-employee">
             <div class="field"><label for="newName">Имя и фамилия</label><input id="newName" placeholder="Например, Азизов Эмир"></div>
             <div class="field"><label for="newRate">Оплата за смену, ₸</label><input id="newRate" type="number" min="0" value="16000"></div>
@@ -96,15 +113,26 @@
 
       <section class="page" id="payPage">
         <article class="panel">
-          <div class="section-heading compact"><div><p class="eyebrow">НАЧИСЛЕНИЯ</p><h2>Зарплатная ведомость</h2></div><button class="button button-secondary" id="csvBtn">Скачать CSV</button></div>
+          <div class="section-heading compact">
+            <div><p class="eyebrow">НАЧИСЛЕНИЯ</p><h2>Зарплатная ведомость</h2></div>
+            <button class="button button-secondary" id="csvBtn">Скачать CSV</button>
+          </div>
           <div class="month-controls report-month"><button class="icon-button" id="payPrev">‹</button><strong id="payMonthLabel"></strong><button class="icon-button" id="payNext">›</button></div>
-          <div class="table-scroll"><table><thead><tr><th>Сотрудник</th><th>Ставка</th><th>Смены</th><th>Часы</th><th>Начислено</th><th>Удержание 4%</th><th>К выплате</th></tr></thead><tbody id="fullPayTable"></tbody></table></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Сотрудник</th><th>Ставка</th><th>Смены</th><th>Часы</th><th>Начислено</th><th>Удержание 4%</th><th>К выплате</th></tr></thead>
+              <tbody id="fullPayTable"></tbody>
+            </table>
+          </div>
           <div class="pay-totals" id="payTotals"></div>
         </article>
       </section>
 
       <section class="page" id="reportsPage">
-        <div class="report-toolbar panel"><div><p class="eyebrow">АНАЛИТИКА</p><h2>Общая статистика</h2></div><div class="month-controls"><button class="icon-button" id="reportPrev">‹</button><strong id="reportMonthLabel"></strong><button class="icon-button" id="reportNext">›</button></div></div>
+        <div class="report-toolbar panel">
+          <div><p class="eyebrow">АНАЛИТИКА</p><h2>Общая статистика</h2></div>
+          <div class="month-controls"><button class="icon-button" id="reportPrev">‹</button><strong id="reportMonthLabel"></strong><button class="icon-button" id="reportNext">›</button></div>
+        </div>
         <div class="summary-grid report-kpis">
           <article class="summary-card"><div class="summary-label">Всего смен</div><div class="summary-value" id="rShifts">0</div></article>
           <article class="summary-card"><div class="summary-label">Всего часов</div><div class="summary-value" id="rHours">0</div></article>
@@ -113,21 +141,41 @@
         </div>
         <article class="panel report-total-panel"><span>Общая сумма к выплате</span><strong id="rNet">0 ₸</strong></article>
         <div class="section-heading"><div><p class="eyebrow">ПО СОТРУДНИКАМ</p><h2>Индивидуальная статистика</h2></div></div>
-        <article class="panel"><div class="table-scroll"><table><thead><tr><th>Сотрудник</th><th>Смены</th><th>Часы</th><th>Начислено</th><th>Удержание 4%</th><th>К выплате</th></tr></thead><tbody id="individualReportRows"></tbody></table></div><div class="empty-state hidden" id="reportEmpty">Добавьте сотрудников, чтобы увидеть их статистику.</div></article>
+        <article class="panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Сотрудник</th><th>Смены</th><th>Часы</th><th>Начислено</th><th>Удержание 4%</th><th>К выплате</th></tr></thead>
+              <tbody id="individualReportRows"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="reportEmpty">Добавьте сотрудников, чтобы увидеть их статистику.</div>
+        </article>
       </section>
 
       <section class="page" id="settingsPage">
-        <article class="panel settings-panel"><p class="eyebrow">ПАРАМЕТРЫ</p><h2>Настройки табеля</h2>
-          <div class="settings-grid"><div class="field"><label for="ratePercent">Удержание от зарплаты, %</label><input type="number" id="ratePercent" value="4" min="0" max="100" step="0.1"></div><div class="field"><label for="shiftHours">Часов в одной смене</label><input type="number" id="shiftHours" value="12" min="1" max="24"></div></div>
+        <article class="panel settings-panel">
+          <p class="eyebrow">ПАРАМЕТРЫ</p><h2>Настройки табеля</h2>
+          <div class="settings-grid">
+            <div class="field"><label for="ratePercent">Удержание от зарплаты, %</label><input type="number" id="ratePercent" value="4" min="0" max="100" step="0.1"></div>
+            <div class="field"><label for="shiftHours">Часов в одной смене</label><input type="number" id="shiftHours" value="12" min="1" max="24"></div>
+          </div>
           <button class="button button-primary" id="saveSettings">Сохранить настройки</button>
-          <div class="settings-divider"></div><h3>Резервное копирование</h3><p class="small-note">Сохраните копию табеля в файл или восстановите данные из ранее сохранённой копии.</p>
-          <div class="button-row"><button class="button button-secondary" id="backupBtn">Скачать копию</button><button class="button button-secondary" id="restoreBtn">Восстановить копию</button><input type="file" id="restoreFile" accept="application/json" hidden></div>
+          <div class="settings-divider"></div><h3>Резервное копирование</h3>
+          <p class="small-note">Сохраните копию табеля в файл или восстановите данные из ранее сохранённой копии.</p>
+          <div class="button-row">
+            <button class="button button-secondary" id="backupBtn">Скачать копию</button>
+            <button class="button button-secondary" id="restoreBtn">Восстановить копию</button>
+            <input type="file" id="restoreFile" accept="application/json" hidden>
+          </div>
         </article>
       </section>
       <footer class="footer">ТАБЕЛЬ <span>·</span> Учёт рабочего времени</footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
+
+  <!-- Supabase: библиотека загружается перед app.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
