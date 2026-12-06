@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17243b">
+  <title>Табель — учёт смен и зарплаты</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="authOverlay" class="auth-overlay">
+  <form id="authForm" class="auth-box">
+    <h1>Табель</h1>
+    <p>Вход администратора</p>
+
+    <input
+      id="authEmail"
+      type="email"
+      placeholder="Email"
+      autocomplete="username"
+      required
+    >
+
+    <input
+      id="authPassword"
+      type="password"
+      placeholder="Пароль"
+      autocomplete="current-password"
+      required
+    >
+
+    <button type="submit">Войти</button>
+
+    <p id="authMessage" class="auth-message"></p>
+  </form>
+</div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-collapse" id="sidebarCollapse" type="button" aria-label="Свернуть меню" title="Свернуть меню">‹</button>
+      <a class="brand" href="#" aria-label="Табель — главная">
+        <span class="brand-mark">Т</span>
+        <span><b>ТАБЕЛЬ</b><small>Учёт смен и зарплаты</small></span>
+      </a>
+      <nav class="nav">
+        <button class="nav-link active" data-page="home"><span>⌂</span> Главная</button>
+        <button class="nav-link" data-page="calendarPage"><span>▦</span> Календарь смен</button>
+        <button class="nav-link" data-page="schedulePage"><span>◷</span> График 2/1</button>
+        <button class="nav-link" data-page="staffPage"><span>♙</span> Сотрудники</button>
+        <button class="nav-link" data-page="payPage"><span>▤</span> Зарплата</button>
+        <button class="nav-link" data-page="penaltiesPage"><span>−</span> Штрафы</button>
+        <button class="nav-link" data-page="incidentsPage"><span>◷</span> Опоздания и прогулы</button>
+        <button class="nav-link" data-page="historyPage"><span>▣</span> История зарплаты</button>
+        <button class="nav-link" data-page="notificationsPage"><span>♧</span> Уведомления</button>
+        <button class="nav-link" data-page="reportsPage"><span>▥</span> Статистика сотрудников</button>
+        <button class="nav-link" data-page="settingsPage"><span>⚙</span> Настройки</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Рабочее пространство</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="topEyebrow">ОБЗОР</p>
+          <h1 id="pageTitle">Главная</h1>
+        </div>
+        <div class="top-actions">
+          <button class="top-icon mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Открыть меню">☰</button>
+          <span class="today-label" id="todayLabel"></span>
+          <button class="top-icon theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Переключить тему"><span id="themeIcon">☾</span></button>
+          <button class="top-icon notification-shortcut" type="button" data-goto="notificationsPage" aria-label="Уведомления" title="Уведомления">♧<i></i></button>
+          <div class="profile-menu-wrap">
+            <button class="profile-chip" id="profileMenuToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">
+              <span class="profile-avatar">А</span><span class="profile-copy"><b id="profileName">Администратор</b><small id="profileRole">Полный доступ</small></span><span class="profile-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="profile-menu" id="profileMenu" hidden>
+              <div class="profile-menu-heading"><b id="profileMenuName">Администратор</b><small id="profileMenuRole">Полный доступ</small></div>
+              <button class="profile-menu-item" type="button" data-goto="settingsPage">⚙ Настройки</button>
+              <button class="profile-menu-item profile-logout" id="logoutButton" type="button">↪ Выйти из аккаунта</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="page active" id="home">
+        <div class="dashboard-kpis">
+          <article class="dash-kpi kpi-blue"><span class="kpi-icon">♟</span><div><small>Сотрудников</small><strong id="kPeople">0</strong><em>В команде</em></div></article>
+          <article class="dash-kpi kpi-green"><span class="kpi-icon">▦</span><div><small>Сегодня</small><strong id="kToday">1 января</strong><em id="kTodaySub">Рабочий день</em></div></article>
+          <article class="dash-kpi kpi-gold"><span class="kpi-icon">◷</span><div><small>Смен в месяце</small><strong id="kShifts">0</strong><em>По всем сотрудникам</em></div></article>
+          <article class="dash-kpi kpi-purple"><span class="kpi-icon">▣</span><div><small>Начислено (мес.)</small><strong id="kPay">0 ₸</strong><em>После удержания</em></div></article>
+        </div>
+
+        <div class="dashboard-main-grid">
+          <article class="panel dashboard-roster">
+            <div class="panel-heading roster-dashboard-head"><div class="heading-with-icon"><span class="heading-icon">▦</span><div><h2>График смен 2/1</h2><p class="small-note">Общий календарь команды · цикл с 1 января 2027 года</p></div></div><div class="month-controls"><button class="icon-button" id="homeRosterPrev" aria-label="Предыдущий месяц">‹</button><strong id="homeRosterMonth">январь 2027</strong><button class="icon-button" id="homeRosterNext" aria-label="Следующий месяц">›</button></div></div>
+            <div class="dashboard-roster-scroll"><div id="homeRosterGrid" class="home-roster-grid"></div></div>
+            <div class="roster-footer"><div class="roster-legend"><span><i class="legend-work"></i> Рабочий день</span><span><i class="legend-off"></i> Выходной</span></div><button class="text-button" data-goto="schedulePage">Подробнее <b>→</b></button></div>
+          </article>
+          <aside class="dashboard-side-stack">
+            <article class="panel quick-panel"><div class="panel-heading"><div class="heading-with-icon"><span class="heading-icon gold-icon">ϟ</span><h2>Быстрые действия</h2></div></div>
+              <button class="quick-action" data-goto="staffPage"><span>♟</span> Добавить сотрудника <b>＋</b></button>
+              <button class="quick-action" data-goto="penaltiesPage"><span>⚒</span> Добавить штраф <b>＋</b></button>
+              <button class="quick-action" data-goto="notificationsPage"><span>♧</span> Создать уведомление <b>＋</b></button>
+              <button class="quick-action" data-goto="reportsPage"><span>▥</span> Посмотреть отчёт <b>→</b></button>
+            </article>
+            <article class="panel mini-feature-card"><div class="feature-crown">♛</div><div><b>Управление командой</b><small>Сотрудники, смены и начисления — в одном месте</small><button data-goto="staffPage">Открыть раздел <span>→</span></button></div></article>
+          </aside>
+        </div>
+
+        <div class="dashboard-bottom-grid">
+          <article class="panel dashboard-stat-card"><div class="panel-heading"><div class="heading-with-icon"><span class="heading-icon green-icon">▥</span><h2>Статистика за месяц</h2></div><button class="subtle-pill" data-goto="reportsPage">Подробнее →</button></div>
+            <div class="stat-overview"><div class="progress-ring" id="attendanceRing"><span id="attendancePercent">0%</span></div><div><small>Отработано смен</small><strong id="attendanceDays">0 из 0</strong><em id="attendanceCaption">План команды</em></div></div>
+            <div class="stat-metrics"><div><span>◷</span><small>Часы</small><b id="statHours">0 ч</b></div><div><span>▣</span><small>Зарплата</small><b id="statSalary">0 ₸</b></div><div><span>↗</span><small>Средняя</small><b id="statAverage">0 ₸</b></div></div>
+          </article>
+          <article class="panel dashboard-events"><div class="panel-heading"><div class="heading-with-icon"><span class="heading-icon gold-icon">♧</span><h2>Последние события</h2></div><button class="subtle-pill" data-goto="notificationsPage">Все события →</button></div><div id="homeEvents" class="event-timeline"><div class="empty-state">Здесь появятся действия и уведомления</div></div></article>
+          <article class="panel dashboard-reminders"><div class="panel-heading"><div class="heading-with-icon"><span class="heading-icon gold-icon">◷</span><h2>Напоминания</h2></div><button class="subtle-pill" data-goto="calendarPage">Все →</button></div><div class="reminder-card"><span>▦</span><div><b id="reminderTitle">Планирование смен</b><small id="reminderText">Добавьте сотрудников, чтобы заполнить расписание</small></div></div><div class="reminder-footer" id="reminderFooter">Начало цикла — 1 января 2027 года</div></article>
+        </div>
+
+        <div class="section-heading dashboard-team-heading"><div><p class="eyebrow">КОМАНДА</p><h2>Сотрудники за месяц</h2></div><button class="text-button" data-goto="staffPage">Управление сотрудниками →</button></div>
+        <article class="panel employee-overview"><div class="table-scroll"><table><thead><tr><th>Сотрудник</th><th>Смены</th><th>Часы</th><th>Ставка за смену</th><th>Начислено</th><th>Удержание</th><th>Штрафы</th><th>К выплате</th></tr></thead><tbody id="homeEmployeeRows"></tbody></table></div><div class="empty-state hidden" id="homeEmpty">Пока нет сотрудников. Добавьте их в разделе «Сотрудники».</div></article>
+      </section>
+
+      <section class="page" id="calendarPage">
+        <div class="calendar-layout">
+          <article class="panel calendar-panel">
+            <div class="panel-heading calendar-heading">
+              <div><p class="eyebrow">РАСПИСАНИЕ</p><h2>Календарь смен</h2></div>
+              <div class="month-controls"><button class="icon-button" id="calPrev">‹</button><strong id="calMonthLabel"></strong><button class="icon-button" id="calNext">›</button></div>
+            </div>
+            <div class="calendar-week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+            <div class="calendar-days" id="fullCalendar"></div>
+            <div class="calendar-legend"><span><i></i> Есть отмеченные смены</span><span>Смена: 20:00–08:00 · 12 часов</span></div>
+          </article>
+          <article class="panel day-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ВЫБРАННАЯ ДАТА</p><h2 id="calendarDayTitle">Сотрудники за день</h2></div></div>
+            <p class="small-note" id="calendarDaySub"></p>
+            <div class="day-employee-list" id="calendarDayList"></div>
+            <div class="day-total"><span>Всего вышло</span><b id="dayTotal">0 сотрудников</b></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="staffPage">
+        <article class="panel">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">КОМАНДА</p><h2>Список сотрудников</h2></div>
+            <input class="search-input" id="searchStaff" placeholder="Поиск по имени">
+          </div>
+          <div class="add-employee">
+            <div class="field"><label for="newName">Имя и фамилия</label><input id="newName" placeholder="Например, Азизов Эмир"></div>
+            <div class="field"><label for="newRate">Оплата за смену, ₸</label><input id="newRate" type="number" min="0" value="16000"></div>
+            <button class="button button-primary" id="addStaff">+ Добавить сотрудника</button>
+          </div>
+          <div id="staffList" class="staff-list"></div>
+        </article>
+      </section>
+
+      <section class="page" id="payPage">
+        <article class="panel">
+          <div class="section-heading compact">
+            <div><p class="eyebrow">НАЧИСЛЕНИЯ</p><h2>Зарплатная ведомость</h2></div>
+            <button class="button button-secondary" id="csvBtn">Скачать CSV</button>
+          </div>
+          <div class="month-controls report-month"><button class="icon-button" id="payPrev">‹</button><strong id="payMonthLabel"></strong><button class="icon-button" id="payNext">›</button></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Сотрудник</th><th>Ставка</th><th>Смены</th><th>Часы</th><th>Начислено</th><th>Удержание 4%</th><th>Штрафы</th><th>К выплате</th></tr></thead>
+              <tbody id="fullPayTable"></tbody>
+            </table>
+          </div>
+          <div class="pay-totals" id="payTotals"></div><div class="pay-visual-panel"><div class="panel-heading"><div><p class="eyebrow">ДИНАМИКА</p><h2>Зарплата команды</h2></div><span class="chart-chip">По сотрудникам</span></div><div id="salaryBars" class="salary-bars"></div></div>
+        </article>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="report-toolbar panel">
+          <div><p class="eyebrow">АНАЛИТИКА</p><h2>Общая статистика</h2></div>
+          <div class="month-controls"><button class="icon-button" id="reportPrev">‹</button><strong id="reportMonthLabel"></strong><button class="icon-button" id="reportNext">›</button></div>
+        </div>
+        <div class="summary-grid report-kpis">
+          <article class="summary-card"><div class="summary-label">Всего смен</div><div class="summary-value" id="rShifts">0</div></article>
+          <article class="summary-card"><div class="summary-label">Всего часов</div><div class="summary-value" id="rHours">0</div></article>
+          <article class="summary-card"><div class="summary-label">Начислено</div><div class="summary-value" id="rGross">0 ₸</div></article>
+          <article class="summary-card summary-card-accent"><div class="summary-label">Удержание 4%</div><div class="summary-value" id="rDeduct">0 ₸</div></article>
+        </div>
+        <article class="panel report-total-panel"><span>Общая сумма к выплате</span><strong id="rNet">0 ₸</strong></article>
+        <div class="analytics-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">ПОСЕЩАЕМОСТЬ</p><h2>Рабочая активность</h2></div><span class="chart-chip">За месяц</span></div><div id="attendanceBars" class="bar-chart"></div></article><article class="panel"><div class="panel-heading"><div><p class="eyebrow">ФИНАНСЫ</p><h2>Структура начислений</h2></div><span class="chart-chip">₸</span></div><div id="payDonut" class="donut-wrap"><div class="donut-chart"><span id="payDonutLabel">0%</span></div><div class="donut-legend"><span><i class="legend-gross"></i> К выплате <b id="donutNet">0 ₸</b></span><span><i class="legend-deduct"></i> Удержание <b id="donutDeduct">0 ₸</b></span></div></div></article></div>
+        <div class="section-heading"><div><p class="eyebrow">ПО СОТРУДНИКАМ</p><h2>Индивидуальная статистика</h2></div></div>
+        <article class="panel">
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Сотрудник</th><th>Смены</th><th>Часы</th><th>Начислено</th><th>Удержание 4%</th><th>Штрафы</th><th>К выплате</th></tr></thead>
+              <tbody id="individualReportRows"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="reportEmpty">Добавьте сотрудников, чтобы увидеть их статистику.</div>
+        </article>
+      </section>
+
+
+      <section class="page" id="schedulePage">
+        <article class="panel roster-panel">
+          <div class="panel-heading roster-head"><div><p class="eyebrow">ОБЩЕЕ РАСПИСАНИЕ</p><h2>График смен 2/1</h2><p class="small-note">Два рабочих дня, затем один выходной. Цикл начинается 1 января 2027 года.</p></div><div class="month-controls"><button class="icon-button" id="rosterPrev">‹</button><strong id="rosterMonth"></strong><button class="icon-button" id="rosterNext">›</button></div></div>
+          <div class="roster-legend"><span><i class="legend-work"></i> Смена</span><span><i class="legend-off"></i> Выходной</span></div>
+          <div class="roster-scroll"><div id="rosterGrid" class="roster-grid"></div></div>
+          <div class="roster-bottom"><div><b>6 мест для сотрудников</b><p class="small-note">Имена пока не указаны. Добавишь их позже в разделе «Сотрудники».</p></div><button class="button button-secondary" data-goto="staffPage">Добавить сотрудников</button></div>
+        </article>
+      </section>
+      <section class="page" id="penaltiesPage">
+        <div class="feature-intro"><div><p class="eyebrow">УДЕРЖАНИЯ</p><h2>Штрафы сотрудников</h2><p>Фиксируй сумму, причину и дату. Каждая запись остаётся в истории.</p></div><span class="feature-icon">−₸</span></div>
+        <article class="panel"><h3>Добавить запись</h3><div class="form-grid"><div class="field"><label>Сотрудник</label><select id="penaltyPerson"></select></div><div class="field"><label>Сумма, ₸</label><input id="penaltyAmount" type="number" min="0" placeholder="Например, 5000"></div><div class="field"><label>Дата</label><input id="penaltyDate" type="date"></div><div class="field"><label>Причина</label><input id="penaltyReason" placeholder="Например, повреждение товара"></div></div><button class="button button-primary" id="addPenalty">Сохранить штраф</button><p class="small-note legal-note">Перед удержанием проверь законность основания и порядок удержаний по трудовым правилам.</p></article>
+        <article class="panel feature-list-panel"><div class="panel-heading"><h3>История штрафов</h3><strong id="penaltyTotal">0 ₸</strong></div><div id="penaltyList" class="record-list"></div></article>
+      </section>
+      <section class="page" id="incidentsPage">
+        <div class="feature-intro"><div><p class="eyebrow">ДИСЦИПЛИНА</p><h2>Опоздания и прогулы</h2><p>Отмечай факт, время и комментарий для прозрачной истории.</p></div><span class="feature-icon">◷</span></div>
+        <article class="panel"><h3>Добавить отметку</h3><div class="form-grid"><div class="field"><label>Сотрудник</label><select id="incidentPerson"></select></div><div class="field"><label>Тип</label><select id="incidentType"><option value="Опоздание">Опоздание</option><option value="Прогул">Прогул</option></select></div><div class="field"><label>Дата</label><input id="incidentDate" type="date"></div><div class="field"><label>Время опоздания / комментарий</label><input id="incidentDetails" placeholder="Например, 25 минут"></div></div><button class="button button-primary" id="addIncident">Сохранить отметку</button></article>
+        <article class="panel feature-list-panel"><h3>История отметок</h3><div id="incidentList" class="record-list"></div></article>
+      </section>
+      <section class="page" id="historyPage">
+        <div class="feature-intro"><div><p class="eyebrow">ФИНАНСЫ</p><h2>История зарплаты</h2><p>Начисления по месяцам на основе отмеченных смен, ставок и сохранённых удержаний.</p></div><span class="feature-icon">₸</span></div>
+        <article class="panel"><div class="month-controls history-month"><button class="icon-button" id="historyPrev">‹</button><strong id="historyMonth"></strong><button class="icon-button" id="historyNext">›</button></div><div class="table-scroll"><table><thead><tr><th>Сотрудник</th><th>Начислено</th><th>Удержание 4%</th><th>Штрафы</th><th>К выплате*</th></tr></thead><tbody id="historyRows"></tbody></table></div><p class="small-note">* Предварительный расчёт: начислено минус установленное удержание и зарегистрированные штрафы. Проверь применимые правила перед фактической выплатой.</p></article>
+      </section>
+      <section class="page" id="notificationsPage">
+        <div class="feature-intro"><div><p class="eyebrow">СВЯЗЬ С КОМАНДОЙ</p><h2>Уведомления сотрудникам</h2><p>Подготовь объявление для одного сотрудника или всей команды.</p></div><span class="feature-icon">✦</span></div>
+        <article class="panel"><div class="form-grid"><div class="field"><label>Получатель</label><select id="noticePerson"><option value="all">Вся команда</option></select></div><div class="field"><label>Заголовок</label><input id="noticeTitle" placeholder="Например, Изменение расписания"></div></div><div class="field"><label>Текст уведомления</label><textarea id="noticeText" placeholder="Напишите сообщение..."></textarea></div><button class="button button-primary" id="addNotice">Сохранить уведомление</button><p class="small-note legal-note">Пока уведомления сохраняются в этом браузере. Для доставки на устройства сотрудников потребуется подключить Supabase и механизм уведомлений.</p></article>
+        <article class="panel feature-list-panel"><h3>Созданные уведомления</h3><div id="noticeList" class="record-list"></div></article>
+      </section>
+
+      <section class="page" id="settingsPage">
+        <article class="panel settings-panel">
+          <p class="eyebrow">ПАРАМЕТРЫ</p><h2>Настройки табеля</h2>
+          <div class="settings-grid">
+            <div class="field"><label for="ratePercent">Удержание от зарплаты, %</label><input type="number" id="ratePercent" value="4" min="0" max="100" step="0.1"></div>
+            <div class="field"><label for="shiftHours">Часов в одной смене</label><input type="number" id="shiftHours" value="12" min="1" max="24"></div>
+          </div>
+          <button class="button button-primary" id="saveSettings">Сохранить настройки</button>
+          <div class="settings-divider"></div><h3>Резервное копирование</h3>
+          <p class="small-note">Сохраните копию табеля в файл или восстановите данные из ранее сохранённой копии.</p>
+          <div class="button-row">
+            <button class="button button-secondary" id="backupBtn">Скачать копию</button>
+            <button class="button button-secondary" id="restoreBtn">Восстановить копию</button>
+            <input type="file" id="restoreFile" accept="application/json" hidden>
+          </div>
+          <div class="settings-divider"></div><h3>Заметки администратора</h3>
+          <p class="small-note">Личные заметки для управления командой.</p>
+          <textarea id="adminNotes" placeholder="Напишите заметку или напоминание..."></textarea>
+          <div class="panel-actions"><span class="small-note" id="notesStatus"></span><button class="button button-primary button-small" id="saveNotes">Сохранить заметки</button></div>
+        </article>
+      </section>
+      <section class="page" id="employeeHome">
+        <div class="welcome-banner"><div><p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p><h2>Добро пожаловать, <span id="employeeDisplayName">сотрудник</span>!</h2><p>Здесь собраны ваши смены, зарплата и уведомления</p></div><span class="welcome-emoji">✦</span></div>
+        <div class="summary-grid employee-kpis">
+          <article class="summary-card"><div class="summary-label">Смены за месяц</div><div class="summary-value" id="employeeShifts">—</div><div class="summary-foot">По вашему расписанию</div></article>
+          <article class="summary-card"><div class="summary-label">Отработано</div><div class="summary-value" id="employeeHours">— ч</div><div class="summary-foot">Часы за месяц</div></article>
+          <article class="summary-card summary-card-accent"><div class="summary-label">К выплате</div><div class="summary-value" id="employeePay">— ₸</div><div class="summary-foot">Предварительный расчёт</div></article>
+          <article class="summary-card"><div class="summary-label">Опоздания</div><div class="summary-value" id="employeeLate">—</div><div class="summary-foot">За текущий месяц</div></article>
+        </div>
+        <article class="panel employee-roster-card"><div class="panel-heading"><div><p class="eyebrow">РАСПИСАНИЕ</p><h2>Мой график 2/1</h2></div><span class="status-pill">Январь 2027</span></div><div class="employee-mini-calendar" id="employeeMiniCalendar"></div><div class="schedule-legend"><span><i class="work-dot"></i> Рабочий день</span><span><i class="off-dot"></i> Выходной</span></div></article>
+        <div class="employee-bottom-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ФИНАНСЫ</p><h2>Моя зарплата</h2></div><span class="feature-icon">₸</span></div><div class="employee-pay-big" id="employeePayDetail">Данные появятся после подключения базы</div><p class="small-note">Подробная история начислений будет доступна в разделе «История зарплаты».</p></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ОТ АДМИНИСТРАТОРА</p><h2>Последние уведомления</h2></div><span class="notification-count">1</span></div><div class="employee-notice"><b>Добро пожаловать!</b><span>После подключения общей базы здесь будут отображаться объявления и сообщения для вас.</span></div></article>
+        </div>
+        <div class="employee-readonly-note">Личный кабинет сотрудника · Просмотр данных без права редактирования</div>
+      </section>
+
+      <footer class="footer">ТАБЕЛЬ <span>·</span> Учёт рабочего времени</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
